@@ -20,7 +20,8 @@ lamps and fireflies come out as the sun goes down.
 - **Mouse click** — walk to a point
 
 The quest card, compass, dotted route and minimap always point at your current
-task: collect the parcel, deliver it to the lighthouse, light the beacons,
+task, and when the target is off-screen a labelled arrow at the screen edge
+shows its name and distance: collect the parcel, deliver it to the lighthouse, light the beacons,
 gather five fallen stars, then bring them home and free-roam the whole island.
 
 ## Run it

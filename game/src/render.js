@@ -317,6 +317,28 @@ function drawRoute(ctx, state, cam) {
   ctx.lineTo(x2, y2 - 134 + bob); ctx.lineTo(x2 - 17, y2 - 104 + bob);
   ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#8a5a28'; ctx.beginPath(); ctx.arc(x2, y2 - 104 + bob, 5, 0, TAU); ctx.fill();
+  // Off-screen target: clamp a labelled arrow to the screen edge so the
+  // player can navigate by eye instead of opening the map every few steps.
+  const margin = 54;
+  if (x2 < margin || x2 > VIEW.w - margin || y2 < margin || y2 > VIEW.h - margin) {
+    const ex = Math.max(margin, Math.min(VIEW.w - margin, x2));
+    const ey = Math.max(margin, Math.min(VIEW.h - margin, y2));
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const dist = Math.round(Math.hypot(t.x - state.player.x, t.y - state.player.y) / 10);
+    ctx.translate(ex, ey);
+    ctx.rotate(ang);
+    ctx.fillStyle = '#ffd84d'; ctx.strokeStyle = '#8a5a28'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(24, 0); ctx.lineTo(-10, -15); ctx.lineTo(-4, 0); ctx.lineTo(-10, 15);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.rotate(-ang);
+    ctx.font = '800 16px system-ui, sans-serif'; ctx.textAlign = 'center';
+    const labelText = `${t.name} · ${dist} m`;
+    const w = ctx.measureText(labelText).width + 22;
+    panel(ctx, -w / 2, 20, w, 30);
+    ctx.fillStyle = '#ffeeb0';
+    ctx.fillText(labelText, 0, 41);
+  }
   ctx.restore();
 }
 

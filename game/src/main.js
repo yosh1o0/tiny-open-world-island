@@ -57,6 +57,10 @@ function toggleScooter() {
     state.player.x = state.scooter.x; state.player.y = state.scooter.y;
     state.clickTarget = null;
     toast('🛵 W/S throttle and brake · A/D steer');
+  } else {
+    // No silent dead key: say how far the scooter is so E never feels broken.
+    const d = Math.round(Math.hypot(state.scooter.x - state.player.x, state.scooter.y - state.player.y) / 10);
+    toast(`The scooter is ${d} m away — walk over to it, then press E.`);
   }
 }
 
